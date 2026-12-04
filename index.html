@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARPETS codes for Murder Mystery Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ffd6ec; --bg2:#ffb3d9; --bg3:#ff8cc6;
+    --ink:#7a1f52; --hot:#ff4fa3; --milk:#fff7fb; --glow:#ffe3f2;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%}
+  body{
+    margin:0; min-height:100vh;
+    font-family:"Quicksand",system-ui,sans-serif; font-weight:700; color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, #fff 0 8%, transparent 30%),
+      radial-gradient(circle at 90% 30%, var(--bg3) 0, transparent 35%),
+      linear-gradient(160deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;
+    padding:56px 20px 80px;
+    overflow-x:hidden;
+  }
+  .sparkle{position:fixed; pointer-events:none; color:#fff; opacity:.85; text-shadow:0 0 10px var(--hot); animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.4}50%{transform:scale(1.2) rotate(20deg);opacity:1}}
+  main{max-width:880px; margin:0 auto; text-align:center; position:relative}
+  .sub{margin:0 0 8px; font-size:1.05rem}
+  h1{
+    font-family:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif; font-weight:400;
+    font-size:clamp(2.6rem,9vw,5.2rem); line-height:1; margin:0 0 14px;
+    color:#fff; -webkit-text-stroke:3px var(--hot); paint-order:stroke fill;
+    text-shadow:4px 5px 0 var(--hot), 8px 10px 0 rgba(255,79,163,.25);
+    transform:rotate(-2deg);
+  }
+  .tag{
+    display:inline-block; background:var(--milk); border:3px solid var(--hot); border-radius:999px;
+    padding:8px 20px; box-shadow:4px 4px 0 var(--hot); margin-bottom:34px; font-size:1.05rem;
+  }
+  .tagrow{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 18px; margin-bottom:34px}
+  .tagrow .tag{margin-bottom:0}
+  .notice{
+    max-width:300px; text-align:left; font-size:.82rem; line-height:1.35;
+    background:rgba(255,255,255,.7); border:2px dashed var(--hot); border-radius:18px;
+    padding:8px 14px; transform:rotate(2deg);
+  }
+  .notice a{color:var(--hot); text-decoration:underline; text-underline-offset:2px}
+  .notice a:focus-visible{outline:3px solid var(--ink); outline-offset:2px; border-radius:4px}
+  .panel{
+    background:rgba(255,247,251,.75); backdrop-filter:blur(6px);
+    border:3px solid #fff; border-radius:36px; padding:28px 22px 32px;
+    box-shadow:0 0 0 3px var(--hot), 10px 12px 0 rgba(255,79,163,.35);
+    margin-bottom:34px; text-align:left;
+  }
+  .panel h2{
+    font-family:"Bagel Fat One",system-ui,sans-serif; font-weight:400;
+    font-size:1.7rem; margin:0 0 4px; color:var(--hot);
+  }
+  .panel p{margin:0 0 20px; font-size:.95rem; opacity:.85}
+  .grid{display:flex; flex-wrap:wrap; gap:12px}
+  .code{
+    font:inherit; font-size:1.05rem; color:var(--ink); cursor:pointer;
+    background:linear-gradient(#fff,var(--glow)); border:3px solid var(--hot);
+    border-radius:999px; padding:10px 20px; box-shadow:0 5px 0 var(--hot);
+    transition:transform .12s, box-shadow .12s, background .12s;
+  }
+  .code:hover{transform:translateY(-3px); box-shadow:0 8px 0 var(--hot); background:#fff}
+  .code:active{transform:translateY(4px); box-shadow:0 1px 0 var(--hot)}
+  .code:focus-visible{outline:4px solid var(--ink); outline-offset:3px}
+  .code.done{background:var(--hot); color:#fff}
+  .foot{font-size:.9rem; opacity:.8}
+  #toast{
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%,120px);
+    background:var(--ink); color:#fff; padding:12px 24px; border-radius:999px;
+    transition:transform .25s; z-index:10; border:3px solid #fff;
+  }
+  #toast.show{transform:translate(-50%,0)}
+  /* popup */
+  #pop{
+    position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+    padding:20px; background:rgba(122,31,82,.45); backdrop-filter:blur(5px);
+  }
+  #pop[hidden]{display:none}
+  .card{
+    position:relative; max-width:440px; width:100%; text-align:center;
+    background:linear-gradient(#fff,var(--glow)); border:4px solid var(--hot); border-radius:40px;
+    padding:38px 28px 28px; box-shadow:0 0 0 4px #fff, 10px 12px 0 var(--hot);
+    animation:pop .5s cubic-bezier(.3,1.6,.5,1);
+  }
+  @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .card h3{
+    font-family:"Bagel Fat One",system-ui,sans-serif; font-weight:400; font-size:2rem; margin:0 0 12px;
+    color:#fff; -webkit-text-stroke:2px var(--hot); paint-order:stroke fill; text-shadow:3px 3px 0 var(--hot);
+  }
+  .card p{margin:0 0 12px; font-size:1rem; line-height:1.5}
+  .card .ok{
+    font:inherit; font-size:1.1rem; color:#fff; cursor:pointer; margin-top:8px;
+    background:var(--hot); border:3px solid var(--ink); border-radius:999px; padding:12px 30px;
+    box-shadow:0 5px 0 var(--ink); transition:transform .12s, box-shadow .12s;
+  }
+  .card .ok:hover{transform:translateY(-2px); box-shadow:0 7px 0 var(--ink)}
+  .card .ok:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ink)}
+  .card .ok:focus-visible{outline:4px solid var(--ink); outline-offset:3px}
+  .heart{position:absolute; color:var(--hot); text-shadow:0 0 8px #fff; animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+  .rise{position:fixed; bottom:-40px; color:var(--hot); pointer-events:none; z-index:21; animation:rise 2.6s ease-out forwards}
+  @keyframes rise{to{transform:translateY(-110vh) rotate(25deg); opacity:0}}
+  @media (prefers-reduced-motion:reduce){.sparkle,.heart,.card{animation:none}.rise{display:none}.code,#toast,.card .ok{transition:none}}
+</style>
+</head>
+<body>
+  <span class="sparkle" style="top:6%;left:8%;font-size:2rem">✦</span>
+  <span class="sparkle" style="top:18%;right:10%;font-size:1.4rem;animation-delay:.8s">✦</span>
+  <span class="sparkle" style="top:55%;left:4%;font-size:1.2rem;animation-delay:1.6s">✧</span>
+  <span class="sparkle" style="bottom:12%;right:7%;font-size:2.2rem;animation-delay:.4s">✦</span>
+  <span class="sparkle" style="bottom:30%;left:12%;font-size:1.6rem;animation-delay:2.1s">✧</span>
+
+  <main>
+    <p class="sub">♡ tap a code to copy it ♡</p>
+    <h1>STARPETS codes for Murder Mystery Two</h1>
+    <div class="tagrow">
+      <div class="tag">✿ all the codes in one place ✿</div>
+      <div class="notice">♡ Download the HTML file and scan it on <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">virustotal.com/gui/home/upload</a> if you don’t trust us!</div>
+    </div>
+
+    <section class="panel" aria-labelledby="a">
+      <h2 id="a">Code list 1</h2>
+      <p>Tap any code to copy it.</p>
+      <div class="grid" data-codes="RIRI,EVA,OLII,NOAHZ,THEON,SSHIO,JET,JAT,JAX,CHARLY,EMEX,ARI,GER"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="b">
+      <h2 id="b">Code list 2</h2>
+      <p>Tap any code to copy it.</p>
+      <div class="grid" data-codes="K4RA,COKIES,PUDDINGCUP,CHERISH,MATXU1,BUNNISYA,TULIP,BERIE,OURLIAM"></div>
+    </section>
+
+    <p class="foot">Codes can expire, so if one doesn’t work, try the next one ♡</p>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+    <div class="card">
+      <span class="heart" style="top:-22px;left:22px;font-size:2.2rem">♥</span>
+      <span class="heart" style="top:-14px;right:26px;font-size:1.6rem;animation-delay:.7s">♡</span>
+      <span class="heart" style="bottom:56px;left:-18px;font-size:1.5rem;animation-delay:1.3s">♥</span>
+      <span class="heart" style="bottom:90px;right:-16px;font-size:2rem;animation-delay:.3s">♥</span>
+      <h3 id="pop-title">Hey bestie ♡</h3>
+      <p>We aren’t a virus. Websites can’t give you a virus directly.</p>
+      <p>We also don’t ask for notification permissions or open-app-link permissions.</p>
+      <p>You can check the code yourself ✿</p>
+      <button class="ok" id="ok" type="button">Got it ♡</button>
+    </div>
+  </div>
+
+<script>
+  const toast = document.getElementById('toast'); let t;
+  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(t); t = setTimeout(()=>toast.classList.remove('show'),1600); }
+  async function copy(text){
+    try{ await navigator.clipboard.writeText(text); return true; }catch(e){
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      let ok=false; try{ ok = document.execCommand('copy'); }catch(_){} ta.remove(); return ok;
+    }
+  }
+  const pop = document.getElementById('pop'), ok = document.getElementById('ok');
+  function closePop(){
+    pop.hidden = true; document.removeEventListener('keydown', onKey);
+    for(let i=0;i<14;i++){
+      const h = document.createElement('span'); h.className='rise'; h.textContent = i%2 ? '♥' : '♡';
+      h.style.left = (Math.random()*95) + 'vw'; h.style.fontSize = (1.2+Math.random()*1.8) + 'rem';
+      h.style.animationDelay = (Math.random()*.6) + 's'; document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 3400);
+    }
+  }
+  function onKey(e){ if(e.key==='Escape') closePop(); }
+  ok.addEventListener('click', closePop);
+  document.addEventListener('keydown', onKey);
+  ok.focus();
+
+  document.querySelectorAll('.grid').forEach(g=>{
+    g.dataset.codes.split(',').forEach(c=>{
+      const b = document.createElement('button'); b.className='code'; b.type='button'; b.textContent=c;
+      b.addEventListener('click', async ()=>{
+        const ok = await copy(c);
+        say(ok ? 'Copied ' + c + ' ♡' : 'Press and hold to copy ' + c);
+        if(ok){ b.classList.add('done'); setTimeout(()=>b.classList.remove('done'),900); }
+      });
+      g.appendChild(b);
+    });
+  });
+</script>
+</body>
+</html>
